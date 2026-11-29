@@ -42,9 +42,12 @@ SELECT
     f.ticker AS "Ticker",
     t.sector AS "Sector",
     ROUND(f.trailing_pe::NUMERIC, 2) AS "P/E",
-    ROUND(f.price_to_book::NUMERIC, 2) AS "P/BV",
+    CASE
+        WHEN f.price_to_book > 100 THEN NULL
+        ELSE ROUND(f.price_to_book::NUMERIC, 2)
+    END AS "P/BV",
     ROUND((f.return_on_equity * 100)::NUMERIC, 2) AS "ROE (%)",
-    ROUND((COALESCE(f.dividend_yield, 0) * 100)::NUMERIC, 2) AS "Div Yield (%)"
+    ROUND(COALESCE(f.dividend_yield, 0)::NUMERIC, 2) AS "Div Yield (%)"
 FROM fact_fundamentals f
 JOIN dim_tickers t ON f.ticker = t.ticker
 WHERE f.as_of_date = (SELECT MAX(as_of_date) FROM fact_fundamentals)
@@ -80,7 +83,7 @@ LIMIT 10;
 def df_to_html_table(df: pd.DataFrame, empty_msg: str) -> str:
     if df.empty:
         return f"<p style='color:#666;'><i>{empty_msg}</i></p>"
-    return df.to_html(index=False, border=0, classes="quant-table")
+    return df.to_html(index=False, border=0, classes="quant-table", na_rep="N/A")
 
 
 def build_email_html(swing_df: pd.DataFrame, val_df: pd.DataFrame, mom_df: pd.DataFrame) -> str:
