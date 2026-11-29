@@ -48,3 +48,12 @@ jobs:
           MODE="${{ github.event.inputs.mode || 'daily' }}"
           UNIVERSE="${{ github.event.inputs.universe || 'all' }}"
           python -m src.main --mode "$MODE" --universe "$UNIVERSE" --years 3
+
+      - name: Send Daily Quant Insight Email
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+          EMAIL_RECEIVER: ${{ secrets.EMAIL_RECEIVER }}
+        run: python -m src.report
+  
