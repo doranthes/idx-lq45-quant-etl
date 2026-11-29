@@ -1,0 +1,79 @@
+settings:
+  default_backfill_years: 3
+  daily_lookback_days: 5
+  max_ffill_days: 3
+  anomaly_threshold_pct: 0.35
+
+universes:
+  benchmark:
+    active: true
+    description: "Indeks Harga Saham Gabungan (IHSG) sebagai benchmark pasar"
+    tickers:
+      - "^JKSE"
+
+  lq45:
+    active: true
+    description: "Konstituen Indeks LQ45 Bursa Efek Indonesia"
+    tickers:
+      - "ACES.JK"
+      - "ADMR.JK"
+      - "ADRO.JK"
+      - "AKRA.JK"
+      - "AMMN.JK"
+      - "AMRT.JK"
+      - "ANTM.JK"
+      - "ARTO.JK"
+      - "ASII.JK"
+      - "BBCA.JK"
+      - "BBNI.JK"
+      - "BBRI.JK"
+      - "BBTN.JK"
+      - "BMRI.JK"
+      - "BRIS.JK"
+      - "BRPT.JK"
+      - "BUKA.JK"
+      - "CPIN.JK"
+      - "ESSA.JK"
+      - "EXCL.JK"
+      - "GOTO.JK"
+      - "ICBP.JK"
+      - "INCO.JK"
+      - "INDF.JK"
+      - "INKP.JK"
+      - "INTP.JK"
+      - "ISAT.JK"
+      - "ITMG.JK"
+      - "JSMR.JK"
+      - "KLBF.JK"
+      - "MAPI.JK"
+      - "MBMA.JK"
+      - "MDKA.JK"
+      - "MEDC.JK"
+      - "MTEL.JK"
+      - "PGAS.JK"
+      - "PGEO.JK"
+      - "PTBA.JK"
+      - "SIDO.JK"
+      - "SMGR.JK"
+      - "SMRA.JK"
+      - "TLKM.JK"
+      - "TOWR.JK"
+      - "UNTR.JK"
+      - "UNVR.JK"
+
+  my_swing_watchlist:
+    active: true
+    description: "Watchlist pribadi tambahan di luar LQ45"
+    tickers:
+      - "BUMI.JK"
+      - "MYOR.JK"
+
+  idx80_expansion:
+    active: false
+    description: "Contoh grup tambahan untuk eskalasi ke IDX80"
+    tickers:
+      - "BINA.JK"
+      - "CTRA.JK"
+      - "ERAA.JK"
+      - "HEAL.JK"
+      - "MIKA.JK"

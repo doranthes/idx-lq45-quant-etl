@@ -1,0 +1,50 @@
+name: IDX Quant Daily ETL Pipeline
+
+on:
+  # Otomatis jalan setiap Senin-Jumat pukul 17:00 WIB (10:00 UTC)
+  schedule:
+    - cron: '0 10 * * 1-5'
+
+  # Tombol manual di GitHub (bisa pilih mode daily/backfill & universe)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Mode eksekusi (daily / backfill)'
+        required: true
+        default: 'daily'
+        type: choice
+        options:
+          - daily
+          - backfill
+      universe:
+        description: 'Target universe (all / lq45 / my_swing_watchlist)'
+        required: true
+        default: 'all'
+
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Unit Tests (QA Gate)
+        run: python -m pytest -v
+
+      - name: Execute ETL Pipeline
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'daily' }}"
+          UNIVERSE="${{ github.event.inputs.universe || 'all' }}"
+          python -m src.main --mode "$MODE" --universe "$UNIVERSE" --years 3
